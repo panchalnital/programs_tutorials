@@ -1,5 +1,4 @@
 <?php 
-
 $str="Hello World";
 
 $len=strlen($str);
