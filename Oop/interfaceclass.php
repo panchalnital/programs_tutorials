@@ -22,6 +22,8 @@
 
 //=>An abstract class allows you to create functionality that subclasses can implement or override. An interface only allows you to define functionality, not implement it
 
+// this is a batter code analysis advanctage
+// high impact analysis
 
 interface PayemntProcessInterface{
     public function processPayment($amount);

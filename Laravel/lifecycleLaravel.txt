@@ -1,6 +1,7 @@
 
 [
-
+    https://www.youtube.com/watch?v=HLe7BMmS014&list=PLGsHwf2MeBOja0l8Fk9EjZp3G9uzlsoJr&index=2 *
+    https://www.youtube.com/watch?v=3a8okyjB6ko   *
     https://www.turing.com/interview-questions/laravel
 ]
 
@@ -71,3 +72,18 @@ composer.json
 composer.lock
 
 
+-----------------------------
+boostraps/app.php files instance ceaated by the laravel and the laravel itself 
+create an inctance of the service container basically service container is a 
+powerful tool to manage the dependencies and this app.php creater instance of 
+tha apllication and bind all of the important interface and containerto app and then return the apllication
+
+config/app.php
+all service preovider all of the packages service proivde after intiating the 
+providers the register method will call then this boostrap method is called and 
+
+serivce provide is : responsible for the bootstrapping all of framework and varios components queue validation and routing 
+ that were reigstered our classes and binding the service container 
+ service provider is the center place of the all laravel apllictation boosteapping yourand laravel core serivce bind with this serivce proivder
+ service proider must registed methods and we can bind class in this register method and request enter into the apllication and framework that time rgister method called 
+ service proider when application boostrapping

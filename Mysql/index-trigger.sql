@@ -78,6 +78,12 @@ SELECT ProductID, ProductName, Description
 FROM Products
 WHERE CONTAINS((ProductName, Description), 'phone');
 
+SELECT ProductName, Description, SCORE() AS Relevance
+FROM Products
+WHERE CONTAINS(Description, 'organic')
+ORDER BY Relevance DESC;
+
+
 */
 
 /*MySQL indexing has several advantages and disadvantages: 

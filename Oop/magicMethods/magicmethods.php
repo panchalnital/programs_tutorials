@@ -1,5 +1,6 @@
 <?php 
 //https://www.geeksforgeeks.org/what-are-magic-methods-and-how-to-use-them-in-php/
+//https://www.youtube.com/watch?v=nhsKlzVDZ7M&list=PLHFGzOr0F8DIBLVmienEcSAOYTI2ILjhv&index=12
 //magic method automatically call in class creater on objects collator_get_error_code
 //magic method __ sign 
 //list of magic methods

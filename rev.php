@@ -30,7 +30,7 @@ $revsum=0;
 while($num>1){
 $rem=$num%10;
 $revsum=($revsum*10)+$rem;
-$num=($num/10);
+$num=($num/10); //$num=intdiv($num,10);
 }
 echo "<br>Reverse number of 565989 is: $revsum";  
 echo "test";
@@ -77,4 +77,35 @@ for($i=0;$i<$len;$i++){
   $randomstr.=$characters[random_int(0,$strleng-1)];
 }
 echo $randomstr;
+
+
+//Write a program to get the first unique letter from the given string in php
+
+$str = "this is word is";
+$counts = [];
+$length = strlen($str);
+
+// Count each letter, ignoring spaces.
+for ($i = 0; $i < $length; $i++) {
+    $letter = $str[$i];
+
+    if ($letter !== ' ') {
+        $counts[$letter] = ($counts[$letter] ?? 0) + 1;
+    }
+}
+
+// Find the first letter that appears only once.
+$firstUnique = null;
+
+for ($i = 0; $i < $length; $i++) {
+    $letter = $str[$i];
+
+    if ($letter !== ' ' && $counts[$letter] === 1) {
+        $firstUnique = $letter;
+        break;
+    }
+}
+
+echo $firstUnique ?? "No unique letter found";
+
 ?>

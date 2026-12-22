@@ -1,3 +1,5 @@
+6 Step guide to master api handling [ https://www.youtube.com/watch?v=rJORiMZe2hA&t=181s ] 
+
 API(Application programimg interface)
 Rest API (REpresentational State Transfer)
 
@@ -45,6 +47,7 @@ Rest Guidelines:
         =>OAuth
             OAuth is standard for crating token based authentocation and authorication 
         =>JWT Authentication
+        [ https://www.youtube.com/watch?v=xrj3zzaqODw ]
             JWT(JSON web token)token based authentocation where JWT a token Format
             
             JWT Token 
@@ -57,7 +60,28 @@ Rest Guidelines:
                         secret base64 encode
                }
 
-        =>JWT token 
+        =>JWT token
+        =>bearer token
+        =>Api keys
+        =>cookies
+        =>session
+        =>refresh token 
+
+        Head Response
+        =>request headers
+        =>request ip
+        =>request user agent
+        =>query parameters
+
+        API rate limiting
+        => rate limiting
+        =>throtting
+        => caching
+        =>retry
+        =>circuit break
+        =>backoff
+        =>timeout
+        =>error handing
 
         Response Code :
             1xx: informational :communicates trenfer protocal level information
@@ -171,3 +195,110 @@ Zendesk: Zendesk offers a REST API for integrating with its customer support and
 
 8. ACID         has build-in ACID complince to reduce       lacks ACID compliance
                 anomalies                               
+===================================================================================================
+
+1. Create the API Gateway (gateway.php)
+
+<?php
+header("Content-Type: application/json; charset=UTF-8");
+
+// ==========================================
+// 1. CONFIGURATION: Microservice Routes
+// ==========================================
+$routes = [
+    '/users' => 'http://localhost:8001/users.php',
+    '/tasks' => 'http://localhost:8002/api.php',
+];
+
+define('GATEWAY_API_KEY', 'secret-gateway-key-999');
+
+// ==========================================
+// 2. AUTHENTICATION (Centralized Security)
+// ==========================================
+$headers = getallheaders();
+$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
+
+if (!hash_equals('Bearer ' . GATEWAY_API_KEY, $authHeader)) {
+    http_response_code(401);
+    echo json_encode(["error" => "Gateway Unauthorized: Invalid API Key"]);
+    exit;
+}
+
+// ==========================================
+// 3. BASIC RATE LIMITING (IP-Based)
+// ==========================================
+$clientIp = $_SERVER['REMOTE_ADDR'];
+$rateFile = sys_get_temp_dir() . '/rate_' . md5($clientIp) . '.json';
+$limit = 10; // Max 10 requests per minute
+
+$rateData = file_exists($rateFile) ? json_decode(file_get_contents($rateFile), true) : ['count' => 0, 'reset' => time() + 60];
+
+if (time() > $rateData['reset']) {
+    $rateData = ['count' => 1, 'reset' => time() + 60];
+} else {
+    $rateData['count']++;
+    if ($rateData['count'] > $limit) {
+        http_response_code(429); // Too Many Requests
+        echo json_encode(["error" => "Rate limit exceeded. Try again later."]);
+        exit;
+    }
+}
+file_put_contents($rateFile, json_encode($rateData));
+
+// ==========================================
+// 4. ROUTING: Match Path to Microservice
+// ==========================================
+$requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$queryString = $_SERVER['QUERY_STRING'] ?? '';
+$targetUrl = null;
+
+foreach ($routes as $prefix => $serviceUrl) {
+    if (str_starts_with($requestUri, $prefix)) {
+        $targetUrl = $serviceUrl . ($queryString ? '?' . $queryString : '');
+        break;
+    }
+}
+
+if (!$targetUrl) {
+    http_response_code(404);
+    echo json_encode(["error" => "Gateway Route Not Found"]);
+    exit;
+}
+
+// ==========================================
+// 5. PROXYING: Forward Request to Backend
+// ==========================================
+$method = $_SERVER['REQUEST_METHOD'];
+$body = file_get_contents('php://input');
+
+$ch = curl_init($targetUrl);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+
+// Forward request body for POST/PUT/PATCH
+if (in_array($method, ['POST', 'PUT', 'PATCH'])) {
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+}
+
+// Forward content-type and internal gateway header
+curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Content-Type: application/json',
+    'X-Forwarded-For: ' . $clientIp,
+    'X-Gateway-Verified: true'
+]);
+
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+if (curl_errno($ch)) {
+    http_response_code(502); // Bad Gateway
+    echo json_encode(["error" => "Backend service unavailable", "details" => curl_error($ch)]);
+    curl_close($ch);
+    exit;
+}
+
+curl_close($ch);
+
+// Return the backend service's status code and response to the client
+http_response_code($httpCode);
+echo $response;

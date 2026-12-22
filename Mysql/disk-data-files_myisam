@@ -1,0 +1,10 @@
+Each MyISAM table in MySQL is indeed stored on disk using three distinct files, each serving a specific purpose:
+
+.frm (Table Format File):
+This file stores the table's definition, including its columns, data types, constraints, and other structural information. It is part of the MySQL server's functionality and is created for all table types, not just MyISAM.
+
+.MYD (Data File):
+This file contains the actual data rows of the table. For MyISAM tables, the data is stored in the order it was inserted (roughly).
+
+.MYI (Index File):
+This file stores the indexes defined for the table. Indexes are data structures that facilitate faster retrieval of data by providing quick lookup mechanisms based on specific column values. If the .MYI file is lost, the indexes can be recreated.

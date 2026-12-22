@@ -1,0 +1,447 @@
+## Infosys PHP Developer Interview Coding Questions — 2026
+
+Infosys does not publish an official PHP-specific question bank. Recent preparation material commonly emphasizes arrays, strings, sorting, SQL, OOP, and problem-solving. For an experienced PHP/Laravel developer, also prepare APIs, security, optimization, and system design. [Recent Infosys interview guide](https://www.simplilearn.com/infosys-interview-questions)
+
+### 1. Remove duplicate array values without built-in functions
+
+```php
+$array = [3, 1, 2, 3, 2];
+$result = [];
+
+foreach ($array as $value) {
+    $exists = false;
+
+    foreach ($result as $item) {
+        if ($item === $value) {
+            $exists = true;
+            break;
+        }
+    }
+
+    if (!$exists) {
+        $result[] = $value;
+    }
+}
+
+print_r($result);
+```
+
+Output: `[3, 1, 2]`
+
+---
+
+### 2. Find pairs whose sum equals the target
+
+```php
+$array = [1, 2, 3, 4, 5, 6];
+$target = 5;
+
+for ($i = 0; $i < count($array); $i++) {
+    for ($j = $i + 1; $j < count($array); $j++) {
+        if ($array[$i] + $array[$j] === $target) {
+            echo "({$array[$i]}, {$array[$j]})\n";
+        }
+    }
+}
+```
+
+Output:
+
+```text
+(1, 4)
+(2, 3)
+```
+
+---
+
+### 3. Count the occurrence of each value without `array_count_values()`
+
+```php
+$array = [10, 15, 20, 15, 20, 12, 10];
+$count = [];
+
+foreach ($array as $value) {
+    if (isset($count[$value])) {
+        $count[$value]++;
+    } else {
+        $count[$value] = 1;
+    }
+}
+
+print_r($count);
+```
+
+---
+
+### 4. Reverse a number without `strrev()`
+
+```php
+$number = 565989;
+$reverse = 0;
+
+while ($number > 0) {
+    $digit = $number % 10;
+    $reverse = ($reverse * 10) + $digit;
+    $number = intdiv($number, 10);
+}
+
+echo $reverse;
+```
+
+Output: `989565`
+
+---
+
+### 5. Check whether a string is a palindrome
+
+```php
+$string = "madam";
+$reverse = "";
+
+for ($i = strlen($string) - 1; $i >= 0; $i--) {
+    $reverse .= $string[$i];
+}
+
+echo $string === $reverse
+    ? "Palindrome"
+    : "Not Palindrome";
+```
+
+---
+
+### 6. Find the second-largest number without sorting
+
+```php
+$array = [10, 40, 20, 50, 50, 30];
+
+$largest = null;
+$secondLargest = null;
+
+foreach ($array as $value) {
+    if ($largest === null || $value > $largest) {
+        $secondLargest = $largest;
+        $largest = $value;
+    } elseif (
+        $value !== $largest &&
+        ($secondLargest === null || $value > $secondLargest)
+    ) {
+        $secondLargest = $value;
+    }
+}
+
+echo $secondLargest;
+```
+
+Output: `40`
+
+---
+
+### 7. Find the missing number
+
+```php
+$array = [1, 2, 3, 5, 6];
+$n = 6;
+
+$expectedSum = ($n * ($n + 1)) / 2;
+$actualSum = 0;
+
+foreach ($array as $value) {
+    $actualSum += $value;
+}
+
+echo $expectedSum - $actualSum;
+```
+
+Output: `4`
+
+---
+
+### 8. Find the first non-repeating character
+
+```php
+$string = "swiss";
+$string = "swiss";
+$length = strlen($string);
+
+for ($i = 0; $i < $length; $i++) {
+    $count = 0;
+
+    for ($j = 0; $j < $length; $j++) {
+        if ($string[$i] === $string[$j]) {
+            $count++;
+        }
+    }
+
+    if ($count === 1) {
+        echo "First non-repeating character: " . $string[$i];
+        break;
+    }
+}
+```
+
+Output: `w`
+
+---
+
+### 9. FizzBuzz
+
+```php
+for ($i = 1; $i <= 100; $i++) {
+    if ($i % 15 === 0) {
+        echo "FizzBuzz";
+    } elseif ($i % 3 === 0) {
+        echo "Fizz";
+    } elseif ($i % 5 === 0) {
+        echo "Buzz";
+    } else {
+        echo $i;
+    }
+
+    echo PHP_EOL;
+}
+```
+
+---
+
+### 10. Check whether a number is prime
+
+```php
+$number = 17;
+$isPrime = $number >= 2;
+
+for ($i = 2; $i * $i <= $number; $i++) {
+    if ($number % $i === 0) {
+        $isPrime = false;
+        break;
+    }
+}
+
+echo $isPrime ? "Prime" : "Not Prime";
+```
+
+---
+
+### 11. Sort an array without `sort()`
+
+```php
+$array = [5, 2, 8, 1, 3];
+$length = count($array);
+
+for ($i = 0; $i < $length - 1; $i++) {
+    for ($j = 0; $j < $length - $i - 1; $j++) {
+        if ($array[$j] > $array[$j + 1]) {
+            $temporary = $array[$j];
+            $array[$j] = $array[$j + 1];
+            $array[$j + 1] = $temporary;
+        }
+    }
+}
+
+print_r($array);
+```
+
+---
+
+### 12. Group employees by department
+
+```php
+$employees = [
+    ['name' => 'Amit', 'department' => 'IT'],
+    ['name' => 'Neha', 'department' => 'HR'],
+    ['name' => 'Raj',  'department' => 'IT'],
+];
+
+$grouped = [];
+
+foreach ($employees as $employee) {
+    $department = $employee['department'];
+    $grouped[$department][] = $employee['name'];
+}
+
+print_r($grouped);
+```
+
+---
+
+### 13. Implement an immutable value object using modern PHP
+
+```php
+final readonly class Money
+{
+    public function __construct(
+        public int $amount,
+        public string $currency
+    ) {
+        if ($amount < 0) {
+            throw new InvalidArgumentException(
+                'Amount cannot be negative.'
+            );
+        }
+    }
+}
+
+$money = new Money(5000, 'INR');
+```
+
+Be ready to explain `readonly`, validation and immutability.
+
+---
+
+### 14. Create an interface using dependency injection
+
+```php
+interface PaymentGateway
+{
+    public function pay(float $amount): bool;
+}
+
+final class RazorpayGateway implements PaymentGateway
+{
+    public function pay(float $amount): bool
+    {
+        echo "Payment of ₹{$amount} completed.";
+        return true;
+    }
+}
+
+final class PaymentService
+{
+    public function __construct(
+        private PaymentGateway $gateway
+    ) {
+    }
+
+    public function process(float $amount): bool
+    {
+        return $this->gateway->pay($amount);
+    }
+}
+
+$service = new PaymentService(new RazorpayGateway());
+$service->process(1000);
+```
+
+Possible follow-up: Which SOLID principle is used?
+Answer: Dependency Inversion Principle.
+
+---
+
+### 15. Prevent SQL injection using PDO
+
+```php
+$pdo = new PDO(
+    'mysql:host=localhost;dbname=company',
+    'root',
+    ''
+);
+
+$email = $_POST['email'];
+
+$query = "
+    SELECT id, name, email
+    FROM users
+    WHERE email = :email
+";
+
+$statement = $pdo->prepare($query);
+$statement->execute(['email' => $email]);
+
+$user = $statement->fetch(PDO::FETCH_ASSOC);
+```
+
+---
+
+### 16. SQL: Find the second-highest salary
+
+```sql
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
+);
+```
+
+Using a window function:
+
+```sql
+SELECT salary
+FROM (
+    SELECT
+        salary,
+        DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_rank
+    FROM employees
+) AS ranked
+WHERE salary_rank = 2;
+```
+
+---
+
+### 17. Laravel: Avoid the N+1 query problem
+
+Incorrect:
+
+```php
+$posts = Post::all();
+
+foreach ($posts as $post) {
+    echo $post->user->name;
+}
+```
+
+Correct:
+
+```php
+$posts = Post::with('user')->get();
+
+foreach ($posts as $post) {
+    echo $post->user->name;
+}
+```
+
+Explain that eager loading retrieves related users efficiently.
+
+---
+
+### 18. Laravel: Create a validated API endpoint
+
+```php
+public function store(Request $request): JsonResponse
+{
+    $validated = $request->validate([
+        'name'  => ['required', 'string', 'max:100'],
+        'email' => ['required', 'email', 'unique:users,email'],
+    ]);
+
+    $user = User::create($validated);
+
+    return response()->json([
+        'message' => 'User created successfully.',
+        'data' => $user,
+    ], 201);
+}
+```
+
+---
+
+## Important technical questions for an 8-year developer
+
+Prepare clear answers for:
+
+1. Explain PHP 8 features: attributes, enums, union types, `match`, constructor property promotion and `readonly`.
+2. Difference between interface, abstract class and trait.
+3. Explain SOLID principles with project examples.
+4. What is dependency injection, and how does Laravel’s service container work?
+5. Explain the repository and service patterns.
+6. How do middleware, guards and policies work?
+7. How do you secure REST APIs using Sanctum, Passport or JWT?
+8. How do you prevent SQL injection, XSS and CSRF?
+9. Explain queues, jobs, events, listeners and observers.
+10. How do you optimize a slow Laravel/MySQL application?
+11. Explain database indexes and composite-index column order.
+12. Difference between `INNER JOIN`, `LEFT JOIN` and `EXISTS`.
+13. How do transactions prevent inconsistent data?
+14. How would you design a scalable hospital-management API?
+15. Describe a production issue you diagnosed and resolved.
+
+For your senior-level profile, focus especially on explaining decisions, performance trade-offs, security, architecture and real project examples—not only producing working code.

@@ -192,7 +192,7 @@ $date = Carbon::now()->addMinutes(15)
     php artisan queue:work command 
 Here are some other things you can do with Laravel queues:
     Run all queues at once:
-    php artisan queue:work --queue=low,high,:
+    php artisan queue:work --queue=low,high,
     Start a new worker:
     php artisan queue:work command
     Delay the execution of a queued job

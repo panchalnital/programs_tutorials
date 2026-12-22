@@ -1,0 +1,33 @@
+Part 1: Software Design Fundamentals (Questions 1–5)
+1. What is Software Architecture? Explain Monolithic Architecture vs Microservices Architecture.
+2. What is the difference between High-Level Design (HLD) and Low-Level Design (LLD)?
+3. What are SOLID principles? Explain all five with real-world PHP examples.
+4. What is the difference between Tight Coupling and Loose Coupling? How does Dependency Injection help?
+5. What are DRY, KISS, and YAGNI principles? Explain with practical examples.
+
+Part 2: Design Patterns & Application Architecture (Questions 6–10)
+6. Explain Singleton, Factory, Strategy, Repository, and Observer design patterns. https://www.youtube.com/watch?v=YIB3u0KYrUI&list=PL0zysOflRCek8kmc_jYl_6C7tpud7U2V_&index=4  https://www.youtube.com/watch?v=6xzGBH2jgOY&t=105s
+7. What is MVC architecture? Explain Model, View, and Controller responsibilities.
+8. What is the difference between Repository Pattern, Service Layer, and DAO Pattern?
+9. What is the difference between Event-Driven Architecture and Request-Response Architecture?
+10. How would you design a scalable payment gateway system supporting Razorpay, PayU, and ICICI?
+Part 3: Advanced Software Design (Questions 11–15)
+11. What is the difference between Monolithic, Modular Monolithic, and Microservices architectures?
+12. What is API Gateway? Explain how it works in a microservices architecture. https://www.youtube.com/watch?v=6ULyxuHKxg8 ,  https://www.youtube.com/watch?v=dkgxvnk8cWw
+13. What is caching? Explain Redis, Memcached, cache invalidation, and cache expiration.
+14. How do you design a scalable notification system using queues, events, and listeners?
+15. How would you design a wallet and banking transaction system that supports high concurrency and prevents duplicate transactions?
+
+Part 4: Git Fundamentals & Collaboration (Questions 16–20)
+16. What is Git? Explain the difference between Git and GitHub.
+17. What is the difference between git fetch, git pull, and git clone?  https://www.youtube.com/watch?v=e2wy-j1CVJ8&t=312s
+18. Explain git merge vs git rebase. When should you use each? https://www.youtube.com/watch?v=6-hXmUIQzeg
+19. What is a Git conflict? How do you resolve merge conflicts?
+20. Explain Git branching strategies: Feature Branch, Git Flow, and Trunk-Based Development. https://www.youtube.com/watch?v=CwSEB0LoB74
+
+Part 5: Advanced Git & Production Workflow (Questions 21–25)
+21. What is the difference between git reset, git revert, and git checkout? Explain soft, mixed, and hard reset.
+22. What is git stash? How do you save and restore unfinished work?
+23. What is a Pull Request (PR)? Explain code reviews, approvals, and branch protection. https://www.youtube.com/watch?v=lzb2Jtl32Ok
+24. How do you manage Git workflows across development, staging, and production environments?
+25. Explain your complete production deployment workflow, including Git, CI/CD, testing, database migrations, rollback, and hotfix management. https://www.youtube.com/watch?v=AWVTKBUnoIg

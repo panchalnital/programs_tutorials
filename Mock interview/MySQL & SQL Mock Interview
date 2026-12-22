@@ -1,0 +1,33 @@
+Part 1: SQL Fundamentals (Questions 1–5)
+1. What is SQL? Explain the difference between SQL and MySQL.
+2. What are DDL, DML, DCL, and TCL commands? Give examples.
+3. What is the difference between WHERE and HAVING?
+4. What is the difference between DELETE, TRUNCATE, and DROP?
+5. Explain Primary Key, Foreign Key, Unique Key, and Composite Key.
+
+Part 2: SQL Queries and Joins (Questions 6–10)
+6. What is the difference between INNER JOIN, LEFT JOIN, RIGHT JOIN, and CROSS JOIN?
+*7. Write an SQL query to find the second-highest salary from an Employee table.
+*8. Write a query to find duplicate email records in a Users table.
+*9. Write a query to find the top 5 customers by total revenue.
+*10. Write a query to find the latest transaction for each customer.
+
+Part 3: Advanced SQL Queries (Questions 11–15)
+*11. Write a query to calculate month-wise salary or sales totals.
+*12. Write a query to find customers who have not placed any orders.
+*13. Write a query to calculate merchant-wise successful and failed transaction totals.
+14. What are GROUP BY, ORDER BY, LIMIT, and DISTINCT? Explain with examples.
+15. What are subqueries, correlated subqueries, CTEs, and window functions? Explain with examples.
+
+Part 4: Database Design and Performance (Questions 16–20)
+16. What is database normalization? Explain 1NF, 2NF, 3NF, and denormalization.
+17. What is an index in MySQL? Explain clustered, secondary, composite, and unique indexes.
+18. What is the difference between EXPLAIN and EXPLAIN ANALYZE? How do you optimize a slow query?
+19. What is the difference between CHAR, VARCHAR, TEXT, and BLOB?
+20. What are database views, stored procedures, triggers, and functions?
+Part 5: Senior-Level Database Scenarios (Questions 21–25)
+21. Explain ACID properties and database transactions with real-world examples.
+22. What is database locking? Explain shared locks, exclusive locks, row-level locks, and deadlocks.
+23. How would you design a wallet transaction system where money is deducted from one merchant and credited to another?
+24. A MySQL query takes 8–10 seconds in production. How would you identify and optimize the performance issue?
+25. How would you design a scalable banking transaction database with millions of records, payment gateway integration, transaction history, and duplicate-request prevention?

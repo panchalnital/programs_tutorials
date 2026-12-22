@@ -69,7 +69,7 @@ echo "Total time taken = " . $ted . " sec <br><br>";
 
 // (B) OPENSSL (AES-128-ECB)
 $text = "this is testing";
-$cipher = "AES-128-ECB";
+$cipher = "AES-128-ECB";//128 bite 
 $secert="1234567890123456";//16 bite
 $enchash = openssl_encrypt($text, $cipher,$secert);
 

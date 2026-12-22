@@ -1,6 +1,7 @@
 <?php
 /**
  * https://www.youtube.com/watch?v=thsFsPnUHRA
+ * https://www.youtube.com/watch?v=hGY4CE7Ecfw
  * What is agile projects management?
  * why agile project management?
  * priniciple of agile projects managment
@@ -64,4 +65,18 @@
  * https://www.youtube.com/watch?v=T8uYNNyiKkk&list=PL8p2I9GklV44XfvmcdiB8vDq8HgGJmy5U
  * https://www.youtube.com/@codestepbystep/playlists
  * https://www.youtube.com/watch?v=z5xM5_UGkZI&list=PL8p2I9GklV46u2iTiJzW0DA0M9HRjAXuf&index=2
+ * 
+ * 
+ * --------------------------------------------------------
+ * How To Explain Your Project During An Interview
+ * 
+ * 01:56 Projects + Domain Knowledge 
+ * https://www.youtube.com/watch?v=pPPbLeIX_f0
+03:36 High Level & Low level Design ❤️
+07:32 Technology Stack ⭐ 
+08:53 Project Related Questions & Challenges ⭐ 
+10:09 Security  Related Questions 
+11:00 Roles & Responsibilities  ⭐ 
+12:15 What Challenges have you faced ⭐ 
+13:47 Situational Interview Questions ❤️
  */

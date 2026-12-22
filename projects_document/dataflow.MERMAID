@@ -1,0 +1,134 @@
+erDiagram
+    PATIENTS ||--o{ VISITS : has
+    VISITS ||--o| ADMISSIONS : "may have (IPD)"
+    ADMISSIONS }o--|| BEDS : occupies
+    BEDS }o--|| WARDS : "belongs to"
+    VISITS ||--o{ QUEUES : generates
+    VISITS ||--o{ VITAL_SIGNS : records
+    VISITS ||--o{ ENCOUNTERS : contains
+
+    ENCOUNTERS ||--o{ DIAGNOSES : records
+    ENCOUNTERS ||--o{ PRESCRIPTIONS : issues
+    ENCOUNTERS ||--o{ LAB_ORDERS : orders
+    ENCOUNTERS ||--o{ RADIOLOGY_ORDERS : orders
+    PATIENTS ||--o{ ALLERGIES : has
+
+    PRESCRIPTIONS ||--o{ PRESCRIPTION_ITEMS : contains
+    PRESCRIPTION_ITEMS }o--|| ITEMS : references
+    PRESCRIPTION_ITEMS ||--o| DISPENSES : "fulfilled by"
+    DISPENSES }o--|| STOCK_BATCHES : "deducts from"
+    STOCK_BATCHES }o--|| ITEMS : "batch of"
+    STOCK_BATCHES }o--|| STORES : "stored in"
+    PURCHASE_ORDERS ||--o{ PURCHASE_ORDER_ITEMS : contains
+    PURCHASE_ORDER_ITEMS }o--|| ITEMS : orders
+    PURCHASE_ORDERS }o--|| SUPPLIERS : "placed with"
+    STOCK_TRANSFERS }o--|| STORES : "from/to"
+
+    LAB_ORDERS ||--|| LAB_SAMPLES : "collected as"
+    LAB_SAMPLES ||--|| LAB_RESULTS : produces
+    LAB_ORDERS }o--|| LAB_TESTS : "test type"
+    RADIOLOGY_ORDERS ||--|| RADIOLOGY_REPORTS : produces
+    RADIOLOGY_ORDERS }o--|| RADIOLOGY_MODALITIES : "modality type"
+
+    PATIENTS ||--o{ INVOICES : billed
+    VISITS ||--o| INVOICES : generates
+    INVOICES ||--o{ INVOICE_ITEMS : contains
+    INVOICES ||--o{ PAYMENTS : receives
+    INVOICES ||--o| INSURANCE_CLAIMS : "may have"
+    INSURANCE_CLAIMS }o--|| INSURANCE_POLICIES : "under"
+    INSURANCE_POLICIES }o--|| PAYERS : "issued by"
+    PATIENTS ||--o{ INSURANCE_POLICIES : holds
+
+    STAFF ||--o{ ROSTER_SCHEDULES : "scheduled in"
+    ROSTER_SCHEDULES }o--|| SHIFTS : "assigned to"
+    STAFF ||--o{ ATTENDANCES : logs
+    STAFF ||--o{ LEAVE_REQUESTS : submits
+    STAFF }o--|| DEPARTMENTS : "belongs to"
+    STAFF ||--o| USERS : "linked login"
+    VISITS }o--|| STAFF : "attended by (doctor)"
+    ENCOUNTERS }o--|| STAFF : "authored by (doctor)"
+
+    PATIENTS {
+        int id PK
+        string mrn
+        string first_name
+        string last_name
+        date dob
+        string gender
+        string phone
+        string blood_group
+    }
+    VISITS {
+        int id PK
+        int patient_id FK
+        int department_id FK
+        int doctor_id FK
+        enum visit_type
+        date visit_date
+        string status
+    }
+    ENCOUNTERS {
+        int id PK
+        int visit_id FK
+        int doctor_id FK
+        text chief_complaint
+        text notes
+        enum status
+    }
+    PRESCRIPTIONS {
+        int id PK
+        int encounter_id FK
+        int doctor_id FK
+        string status
+    }
+    INVOICES {
+        int id PK
+        int patient_id FK
+        int visit_id FK
+        decimal total_amount
+        decimal paid_amount
+        enum status
+    }
+    ITEMS {
+        int id PK
+        string name
+        enum type
+        string unit
+        int reorder_level
+    }
+    STOCK_BATCHES {
+        int id PK
+        int item_id FK
+        string batch_number
+        date expiry_date
+        int quantity
+        int store_id FK
+    }
+    LAB_ORDERS {
+        int id PK
+        int encounter_id FK
+        int lab_test_id FK
+        string priority
+        string status
+    }
+    RADIOLOGY_ORDERS {
+        int id PK
+        int encounter_id FK
+        int modality_id FK
+        string priority
+        string status
+    }
+    STAFF {
+        int id PK
+        int user_id FK
+        int department_id FK
+        string designation
+        date join_date
+    }
+    ROSTER_SCHEDULES {
+        int id PK
+        int staff_id FK
+        int shift_id FK
+        date date
+        enum status
+    }

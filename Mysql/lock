@@ -1,0 +1,101 @@
+**Locks in MySQL control concurrent access to data**, helping prevent conflicts when multiple users read or update the same records.
+
+For example, if two users update the same employee’s salary, locks help ensure their changes happen safely.
+
+### 1. Row-level locks
+
+With **InnoDB**, MySQL can lock individual index records so other transactions can still work on unrelated rows.
+
+**Exclusive lock — `FOR UPDATE`**
+
+Use it when you need to read a record and then update it safely.
+
+```sql
+START TRANSACTION;
+
+SELECT salary
+FROM employees
+WHERE id = 1
+FOR UPDATE;
+
+UPDATE employees
+SET salary = salary + 5000
+WHERE id = 1;
+
+COMMIT;
+```
+
+Until `COMMIT` or `ROLLBACK`, another transaction trying to update the same row must wait. Ordinary nonlocking reads can usually still read the previously committed version.
+
+**Shared lock — `FOR SHARE`**
+
+Allows other transactions to acquire shared locks and read the record, but prevents them from updating it until your transaction ends.
+
+```sql
+START TRANSACTION;
+
+SELECT *
+FROM employees
+WHERE id = 1
+FOR SHARE;
+
+COMMIT;
+```
+
+### 2. Table-level locks
+
+A table lock applies to an entire table.
+
+```sql
+LOCK TABLES employees READ;
+
+SELECT * FROM employees;
+
+UNLOCK TABLES;
+```
+
+| Lock | Behaviour |
+|---|---|
+| `READ` | Other sessions can read the table, but cannot write |
+| `WRITE` | Other sessions cannot read or write the table while the lock is held |
+
+```sql
+LOCK TABLES employees WRITE;
+
+UPDATE employees
+SET salary = salary + 1000;
+
+UNLOCK TABLES;
+```
+
+**Note:** `LOCK TABLES` implicitly commits an active transaction. For normal InnoDB application workflows, prefer transactions and row locking.
+
+### 3. Other important locks
+
+| Lock type | Purpose |
+|---|---|
+| **Intention lock** | Indicates that a transaction holds or wants row locks within a table |
+| **Gap lock** | Prevents inserts into a locked index gap |
+| **Next-key lock** | Combines an index-record lock with a lock on the preceding gap |
+| **Metadata lock** | Protects a table’s structure while queries or transactions use it |
+
+The exact records and gaps locked depend on the query, indexes, and transaction isolation level. A query without a suitable index can lock many more records than expected.
+
+### 4. Deadlock
+
+A deadlock occurs when transactions wait for each other’s locks:
+
+- Transaction A locks employee 1, then requests employee 2.
+- Transaction B locks employee 2, then requests employee 1.
+
+InnoDB normally detects the deadlock and rolls back one transaction. Your application should **retry the entire transaction**.
+
+To reduce locking problems:
+
+- Keep transactions short.
+- Use suitable indexes.
+- Update records in a consistent order.
+- Always commit or roll back promptly.
+- Avoid external API calls while holding database locks.
+
+**Interview answer:** “MySQL uses locks to manage concurrent data access. InnoDB supports shared and exclusive row locks, along with intention, gap, and next-key locks. Locks prevent conflicting changes, but transactions should stay short to reduce waiting and deadlocks.”

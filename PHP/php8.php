@@ -1,6 +1,8 @@
 <?php
 /***
  * https://www.youtube.com/watch?v=sBwsyzBRSAQ
+ * https://www.youtube.com/watch?v=sBwsyzBRSAQ
+ * https://www.youtube.com/watch?v=sBwsyzBRSAQ&t=198s
  * 1 => Union types
  *      => union type is type declation multple type of data pass  
  *      

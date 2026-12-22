@@ -1,0 +1,17 @@
+** Purpose **
+Stored procedures are used to manipulate data in a database, while functions are used to perform calculations and data manipulation. 
+
+** Parameters **
+Stored procedures can take parameters, while functions must have at least one parameter and cannot modify the data received as parameters. 
+
+** Return value **
+Stored procedures don't necessarily return a value, while functions must return a value. 
+
+** Execution **
+Stored procedures can be invoked using the CALL statement, while functions can be invoked directly from queries or stored procedures. 
+
+** Grouping **
+Stored procedures can group a set of SQL statements and execute them together, while functions have to be called for each row. 
+
+** Network traffic **
+Stored procedures can reduce network traffic between applications and the MySQL server by keeping all programming logic on the server. 

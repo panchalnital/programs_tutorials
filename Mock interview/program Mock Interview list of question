@@ -1,0 +1,40 @@
+Part 1: PHP Basics & Logic Building (Questions 1–5)
+1. Write a PHP program to reverse a string without using built-in functions.
+2. Write a PHP program to check whether a string is a palindrome.
+3. Write a PHP program to find the factorial of a number using recursion.
+4. Write a PHP program to check whether a number is prime.
+5. Write a PHP program to print the Fibonacci series.
+
+Part 2: PHP String & Array Programming (Questions 6–10)
+6. Write a PHP program to find the first non-repeating character in a string.
+7. Write a PHP program to remove duplicate elements from an array without using built-in functions.
+8. Write a PHP program to find missing numbers in an array.
+9. Write a PHP program to find the second-largest number in an array without using sorting functions.
+10. Write a PHP program to count the frequency of each character in a string.
+
+Part 3: Advanced PHP Programming (Questions 11–15)
+11. Write a PHP program to sort an array using Bubble Sort without using sort().
+12. Write a PHP program to merge two arrays and remove duplicate values without using array_unique().
+13. Write a PHP program to find common elements between two arrays.
+14. Write a PHP program to group transactions by merchant and calculate each merchant's total amount.
+15. Write a PHP program to find the maximum and minimum transaction amounts from an array.
+
+Part 4: OOP & Laravel Programming (Questions 16–20)
+16. Write a PHP program demonstrating encapsulation, inheritance, abstraction, and polymorphism.
+17. Create a PHP interface for a payment gateway and implement Razorpay and PayU classes.
+18. Write a PHP program demonstrating Dependency Injection using constructor injection.
+19. Write a Laravel API to create, update, delete, and retrieve users with validation.
+20. Write a Laravel program using database transactions to deduct merchant balance and insert a transaction ledger record.
+
+Part 5: Senior-Level Real-World Coding Challenges (Questions 21–25)
+21. Design a wallet transfer API that deducts money from one wallet and credits another wallet safely.
+22. Write a Laravel API for a gold purchase order with payment gateway integration and order status management.
+23. Implement duplicate API request prevention using an idempotency key.
+24. Optimize a Laravel API that takes 8–10 seconds to respond. Explain the debugging and coding changes.
+25. Design and implement a Laravel payment processing system with:
+- Multiple payment gateways.
+- Database transactions.
+- Retry handling.
+- Queue processing.
+- Payment ledger.
+- Error handling and logging.

@@ -1,0 +1,34 @@
+Part 1: OOP Fundamentals (Questions 1–10)
+No.	Interview question	Status
+1	What are the four pillars of OOP in PHP? Explain with real-world examples.	Completed
+2	What is the difference between an Abstract Class and an Interface?	Completed
+3	Explain public, private, and protected access modifiers.	Completed
+4	What is the difference between Method Overloading and Method Overriding in PHP?	Completed
+5	What are constructors and destructors? Explain __construct() and __destruct().	Completed
+6	What is the difference between static and non-static methods?	Completed
+7	What are Traits in PHP? Why do we use them?	Completed
+8	Explain all five SOLID principles with real-world examples.	Completed
+9	Explain Singleton, Factory, Repository, Strategy, and Observer design patterns.	Completed
+10	What is the difference between Composition and Inheritance?	Completed
+
+Part 2: Advanced OOP and Laravel Architecture (Questions 11–15)
+Next session
+11. What is Dependency Injection? Explain Dependency Inversion, Laravel Service Container, and Service Provider.
+12. What is the difference between self, static, and parent in PHP? Explain Late Static Binding.
+13. What are Magic Methods in PHP? Explain __get(), __set(), __call(), __toString(), and __clone().
+14. What is the difference between Aggregation and Composition? Give real-world examples.
+15. What are Namespaces and Autoloading in PHP? Explain PSR-4 and Composer Autoloading.
+
+Part 3: Advanced PHP Concepts (Questions 16–20)
+16. What is the difference between shallow copy and deep copy in PHP? Explain object cloning.
+17. What is the final keyword in PHP? Can we use it with classes and methods?
+18. What is Type Hinting? Explain union types, nullable types, and return types in PHP 8.
+19. What is the difference between an Exception and an Error in PHP? Explain try, catch, finally, and custom exceptions.
+20. What is Reflection in PHP? How does Laravel use Reflection for dependency injection?
+
+Part 4: Real-World OOP and Senior-Level Scenarios (Questions 21–25)
+21. How would you design a scalable payment gateway system supporting Razorpay, PayU, and ICICI?
+22. How would you implement a reusable notification system using OOP, interfaces, and design patterns?
+23. How do you write unit tests for classes that use Dependency Injection? Explain PHPUnit and mocking.
+24. How would you refactor a large Laravel controller containing business logic into a clean, maintainable architecture?
+25. Explain how you would design a banking transaction system using OOP, SOLID principles, repositories, and database transactions.

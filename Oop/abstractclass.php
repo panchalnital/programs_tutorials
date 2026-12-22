@@ -12,7 +12,7 @@
 
 //abstract method if you declare protected derived class must decler as public 
 
-// abstract class is a half defined parent class or a partially defined parent class
+//* abstract class is a half defined parent class or a partially defined parent class
 // abstract method also this override on abstract class
 
 // abstraction heppen durin design phase 

@@ -1,0 +1,365 @@
+PHP 6+ Years Developer Interview Roadmap (Complete Learning Path)
+
+                                      ┌──────────────────────────┐
+                                      │   PHP Interview Mastery  │
+                                      │     (6+ Years Level)     │
+                                      └─────────────┬────────────┘
+                                                    │
+      ┌─────────────────────────────────────────────┼─────────────────────────────────────────────┐
+      │                                             │                                             │
+      ▼                                             ▼                                             ▼
+
+┌─────────────────────┐                   ┌──────────────────────┐                   ┌──────────────────────┐
+│ Core PHP            │                   │ OOP & Design         │                   │ Advanced PHP         │
+└─────────┬───────────┘                   └──────────┬───────────┘                   └──────────┬───────────┘
+          │                                          │                                          │
+          ├── Variables                              ├── Classes & Objects                      ├── Traits
+          ├── Data Types                             ├── Constructors                           ├── Namespaces
+          ├── Arrays                                 ├── Inheritance                            ├── Anonymous Class
+          ├── Loops                                  ├── Encapsulation                          ├── Closures
+          ├── Functions                              ├── Polymorphism                           ├── Generators
+          ├── Include/Require                        ├── Abstraction                            ├── Reflection
+          ├── Sessions                               ├── Interfaces                             ├── SPL
+          ├── Cookies                                ├── Magic Methods                          ├── Iterators
+          ├── File Handling                          ├── Static Members                         ├── Attributes (PHP8)
+          ├── Exception Handling                     └── Late Static Binding                    ├── Enums
+          └── Error Handling                                                                    └── Fibers
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                    PHP 8 Features                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Union Types
+✓ Match Expression
+✓ Named Arguments
+✓ Constructor Property Promotion
+✓ Attributes
+✓ Readonly Properties
+✓ Null Safe Operator
+✓ Enums
+✓ First Class Callable
+✓ JIT Compiler
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                    Composer & Dependency Management                        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Composer
+✓ Autoloading (PSR-4)
+✓ Package Management
+✓ Semantic Versioning
+✓ Packagist
+✓ Vendor Libraries
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                       Design Patterns                                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Singleton
+✓ Factory
+✓ Repository
+✓ Strategy
+✓ Observer
+✓ Dependency Injection
+✓ Service Container
+✓ Facade
+✓ Builder
+✓ Adapter
+✓ Command
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                         SOLID Principles                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Single Responsibility
+✓ Open Closed
+✓ Liskov Substitution
+✓ Interface Segregation
+✓ Dependency Inversion
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                         Database                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ MySQL
+✓ SQL Optimization
+✓ Indexes
+✓ EXPLAIN
+✓ Stored Procedures
+✓ Views
+✓ Transactions
+✓ Locks
+✓ ACID
+✓ Deadlocks
+✓ Normalization
+✓ Query Optimization
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                     Laravel (Must Know)                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ MVC Architecture
+✓ Service Container
+✓ Service Provider
+✓ Middleware
+✓ Routing
+✓ Request Lifecycle
+✓ Authentication
+✓ Authorization
+✓ Eloquent ORM
+✓ Relationships
+✓ Query Builder
+✓ Events
+✓ Listeners
+✓ Jobs
+✓ Queues
+✓ Notifications
+✓ Policies
+✓ Gates
+✓ Blade
+✓ Livewire Basics
+✓ Caching
+✓ Redis
+✓ API Resources
+✓ Sanctum
+✓ Passport
+✓ Scheduler
+✓ Logging
+✓ Exception Handling
+✓ Testing (PHPUnit/Pest)
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                    REST API Development                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ REST Principles
+✓ CRUD APIs
+✓ API Versioning
+✓ Authentication
+✓ JWT
+✓ OAuth
+✓ Sanctum
+✓ Pagination
+✓ Validation
+✓ Rate Limiting
+✓ API Documentation
+✓ Postman
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                       Security                                              │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ SQL Injection
+✓ XSS
+✓ CSRF
+✓ Authentication
+✓ Password Hashing
+✓ Encryption
+✓ CORS
+✓ HTTPS
+✓ Secure Cookies
+✓ Input Validation
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                    Performance Optimization                                 │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ OPcache
+✓ Redis
+✓ Memcached
+✓ Queue
+✓ Lazy Loading
+✓ Eager Loading
+✓ N+1 Problem
+✓ Chunking
+✓ Cursor
+✓ Database Indexing
+✓ Profiling
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                    System Design Basics                                     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Scalability
+✓ Load Balancer
+✓ Reverse Proxy
+✓ Microservices
+✓ Monolith
+✓ Caching
+✓ CDN
+✓ Message Queue
+✓ Event Driven
+✓ High Availability
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                  DevOps & Deployment                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Linux Commands
+✓ Git
+✓ Git Flow
+✓ Docker
+✓ Docker Compose
+✓ Nginx
+✓ Apache
+✓ CI/CD
+✓ GitHub Actions
+✓ Jenkins
+✓ Supervisor
+✓ Cron Jobs
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                  Frontend Knowledge                                        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ HTML5
+✓ CSS3
+✓ Bootstrap
+✓ JavaScript
+✓ jQuery
+✓ AJAX
+✓ JSON
+✓ Fetch API
+✓ Vue Basics
+✓ Alpine.js
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                  Testing                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ PHPUnit
+✓ Pest
+✓ Feature Testing
+✓ Unit Testing
+✓ Mocking
+✓ TDD Basics
+
+
+                                      │
+                                      ▼
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                HR + Scenario Based Questions                               │
+└────────────────────────────────────────────────────────────────────────────┘
+
+✓ Tell me about yourself
+✓ Explain your current project
+✓ Biggest challenge solved
+✓ Optimize slow API
+✓ Database optimization
+✓ Deadlock handling
+✓ Queue implementation
+✓ Redis usage
+✓ Service Container explanation
+✓ Service Provider lifecycle
+✓ Authentication flow
+✓ Caching strategy
+✓ Production deployment
+✓ Code review process
+✓ Team leadership
+✓ Agile methodology
+
+
+                                      │
+                                      ▼
+
+                    🎯 Final Interview Checklist
+
+✅ PHP 8.x
+✅ OOP
+✅ SOLID
+✅ Design Patterns
+✅ Composer
+✅ MySQL
+✅ Laravel 11/12
+✅ REST APIs
+✅ Authentication
+✅ Redis
+✅ Queue
+✅ Docker
+✅ Git
+✅ Linux
+✅ Unit Testing
+✅ Performance Optimization
+✅ Security
+✅ System Design
+✅ Real Project Discussion
+✅ Coding Round
+✅ HR Round
+
+────────────────────────────────────────────────────────────────────────────
+
+Recommended interview preparation order:
+
+1. Core PHP
+2. OOP & SOLID
+3. PHP 8 Features
+4. Composer & PSR Standards
+5. MySQL & Query Optimization
+6. Laravel Architecture
+7. Service Container & Service Providers
+8. Eloquent ORM
+9. REST APIs
+10. Authentication & Security
+11. Queues, Events & Redis
+12. Caching & Performance
+13. Testing
+14. Docker, Git & Linux
+15. System Design
+16. Coding Problems
+17. Mock Interviews
+18. HR & Project Discussion
+
+Goal: This roadmap covers approximately 95–100% of the topics commonly asked in interviews for a PHP/Laravel developer with 6–8 years of experience, including technical, architectural, coding, optimization, and leadership-oriented discussions.

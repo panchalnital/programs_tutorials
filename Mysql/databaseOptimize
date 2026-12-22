@@ -1,0 +1,160 @@
+If you want to get better at scaling databases, learn these 10 concepts:
+
+1. 𝐈𝐧𝐝𝐞𝐱𝐢𝐧𝐠: Speed up read queries by creating indexes on frequently accessed columns.
+
+2. 𝐕𝐞𝐫𝐭𝐢𝐜𝐚𝐥 𝐒𝐜𝐚𝐥𝐢𝐧𝐠: Add more CPU, RAM, or storage to the database server to handle higher workloads.
+
+3. 𝐂𝐚𝐜𝐡𝐢𝐧𝐠: Use in-memory stores like Redis to serve hot data faster and reduce DB load.
+
+4. 𝐒𝐡𝐚𝐫𝐝𝐢𝐧𝐠: Split the database into smaller, independent shards and distribute them across servers for horizontal scaling.
+
+5. 𝐑𝐞𝐩𝐥𝐢𝐜𝐚𝐭𝐢𝐨𝐧: Create multiple copies (replicas) of the database across different servers to balance read traffic and improve availability.
+
+6. 𝐐𝐮𝐞𝐫𝐲 𝐎𝐩𝐭𝐢𝐦𝐢𝐳𝐚𝐭𝐢𝐨𝐧: Fine-tune SQL queries, eliminate expensive operations, and leverage indexes effectively to improve execution speed.
+
+7. 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐢𝐨𝐧 𝐏𝐨𝐨𝐥𝐢𝐧𝐠: Reduce the overhead of opening/closing database connections by reusing existing ones.
+
+8. 𝐕𝐞𝐫𝐭𝐢𝐜𝐚𝐥 𝐏𝐚𝐫𝐭𝐢𝐭𝐢𝐨𝐧𝐢𝐧𝐠: Split large tables into smaller, more manageable partitions, each containing a subset of the columns from the original table.
+
+9. 𝐃𝐞𝐧𝐨𝐫𝐦𝐚𝐥𝐢𝐳𝐚𝐭𝐢𝐨𝐧: Store data in a redundant but structured format to minimize complex joins and speed up read-heavy workloads.
+
+10. 𝐌𝐚𝐭𝐞𝐫𝐢𝐚𝐥𝐢𝐳𝐞𝐝 𝐕𝐢𝐞𝐰𝐬: Pre-compute and store results of complex queries as separate tables to avoid expensive recalculation.
+
+Which of these database scaling techniques have you used in your work? Let me know in the comments.
+
+♻️ Repost to help other engineers learn this.
+
+=============================================================================================
+
+𝐐𝐮𝐞𝐫𝐲 𝐎𝐩𝐭𝐢𝐦𝐢𝐳𝐚𝐭𝐢𝐨𝐧:
+
+**Query optimization in MySQL means improving SQL queries so they execute faster and use fewer resources.**
+
+### 1. Select only required columns
+
+Avoid fetching unnecessary data.
+
+```sql
+-- Avoid
+SELECT * FROM employees;
+
+-- Better
+SELECT id, name, salary
+FROM employees;
+```
+
+### 2. Create useful indexes
+
+Index columns frequently used in `WHERE`, `JOIN`, and `ORDER BY`.
+
+```sql
+CREATE INDEX idx_employee_email ON employees(email);
+
+SELECT id, name
+FROM employees
+WHERE email = 'nital@example.com';
+```
+
+Indexes improve lookups, but consume storage and add overhead to inserts, updates, and deletes.
+
+### 3. Use composite indexes
+
+For queries filtering by multiple columns:
+
+```sql
+SELECT id, name, salary
+FROM employees
+WHERE department_id = 5
+ORDER BY salary;
+```
+
+A useful index is:
+
+```sql
+CREATE INDEX idx_department_salary
+ON employees(department_id, salary);
+```
+
+**Column order matters:** this index supports filtering by `department_id`, but generally does not provide the same efficient lookup for `salary` alone.
+
+### 4. Avoid functions on indexed columns
+
+```sql
+-- Less efficient for a normal index on created_at
+SELECT id, name
+FROM employees
+WHERE YEAR(created_at) = 2026;
+
+-- Better: use a date range
+SELECT id, name
+FROM employees
+WHERE created_at >= '2026-01-01'
+  AND created_at < '2027-01-01';
+```
+
+### 5. Check the execution plan
+
+```sql
+EXPLAIN
+SELECT id, name
+FROM employees
+WHERE department_id = 5;
+```
+
+Look at:
+
+| Field | What to check |
+|---|---|
+| `type` | Access method; `ALL` means a full table scan |
+| `key` | Index selected by MySQL |
+| `rows` | Estimated rows examined |
+| `Extra` | Additional operations, such as sorting |
+
+A full scan is not always bad—for small tables or queries returning most rows, it can be appropriate.
+
+### 6. Optimize joins
+
+Index the relevant join columns and use matching data types.
+
+```sql
+CREATE INDEX idx_employee_department
+ON employees(department_id);
+
+SELECT e.name, d.department_name
+FROM employees AS e
+JOIN departments AS d
+    ON d.id = e.department_id
+WHERE d.id = 5;
+```
+
+If you already created `(department_id, salary)`, a separate index on `department_id` may be redundant.
+
+### 7. Use efficient pagination
+
+Large offsets require MySQL to process and skip many rows.
+
+```sql
+-- Can become slow
+SELECT id, name
+FROM employees
+ORDER BY id
+LIMIT 20 OFFSET 100000;
+
+-- Efficient for the next page, using the last seen ID
+SELECT id, name
+FROM employees
+WHERE id > 100000
+ORDER BY id
+LIMIT 20;
+```
+
+Here, `100000` in the second query is the **last ID from the previous page**, not a row count.
+
+### 8. Avoid unnecessary work
+
+- Use `UNION ALL` when duplicate removal is unnecessary.
+- Avoid repeated queries inside PHP loops; fetch related data in batches or with joins.
+- Avoid leading-wildcard searches such as `LIKE '%nital%'` when expecting a normal B-tree index to support a fast lookup.
+- Measure slow queries before and after making changes.
+
+**Interview answer:** “I optimize MySQL queries by checking execution plans, adding suitable indexes, selecting only required columns, improving joins, avoiding functions on indexed filter columns, and using efficient pagination. I measure the results to verify the improvement.”

@@ -50,7 +50,8 @@ class base{
 $test=new base();
 $test->sayhello();
 $test->newhi();
-
+    self::
+    parent
 /*
 Advantages: 
     Reduce code duplication:=> Traits can help reduce code duplication and prevent complicated class inheritance.

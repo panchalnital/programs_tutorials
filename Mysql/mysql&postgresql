@@ -1,0 +1,18 @@
+Here are some of the key comparisons:
+→ Architecture: PostgreSQL uses a process-per-connection model, while MySQL uses a thread-based architecture. This affects connection management, memory overhead, and pooling strategies.
+
+→ Storage: PostgreSQL uses heap storage, while MySQL's InnoDB organizes rows around a clustered primary key index.
+
+→ Indexing: PostgreSQL offers specialized indexes like GIN, GiST, and BRIN, while MySQL focuses on B-tree, full-text, and spatial indexing.
+
+→ MVCC: PostgreSQL stores row versions in the heap and relies on VACUUM for cleanup. InnoDB maintains older versions through undo logs.
+
+→ Transaction Isolation: PostgreSQL defaults to Read Committed, while MySQL InnoDB defaults to Repeatable Read.
+
+→ Replication: PostgreSQL uses WAL-based replication, while MySQL uses binary logs for replication.
+
+→ JSON Support: PostgreSQL's JSONB and indexing capabilities make it attractive for complex queries over semi-structured data. MySQL also supports native JSON, but with different indexing approaches.
+
+→ Performance: Primary-key lookups, complex joins, aggregations, and write-heavy workloads can behave differently depending on the database architecture.
+
+→ Operational Trade-offs: Connection pooling, vacuum maintenance, replication lag, schema changes, and monitoring all influence production decisions.

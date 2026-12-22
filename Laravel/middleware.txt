@@ -1,4 +1,7 @@
 
+//https://www.youtube.com/watch?v=rxr6M-4pOso
+//Middleware Group https://www.youtube.com/watch?v=-pSnvWEyLfs
+//https://www.youtube.com/watch?v=tJrrb73RCaw
 -->middleware provide a mechianism for inspecting and filering HTTP request enter you applicatioon
 ==> we can create a middleware by artisan command:-
     php artisan make:middleware Testmiddleware

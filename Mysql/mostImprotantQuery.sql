@@ -1,5 +1,5 @@
 /* 1)What Is The SQL Query Used To Create A Table With Same Structure Of Another Table? */
-
+/*https://www.youtube.com/watch?v=OddSz0T85nc&list=PLqM7alHXFySGweLxxAdBDK1CcDEgF-Kwx&index=28 */
 CREATE TABLE emp
 select * from employee where 1=2;
 
@@ -115,7 +115,7 @@ select distinct(salary) from employee;
     /*1. USING GROUP BY*/
     select * from employee group by salary;
     select * from employee group by id;
-
+        select * from employee group by salary having count(id)>1;
     /*2. USING SET UNION OPERATOR*/
     select * from employee
     union 
@@ -139,10 +139,50 @@ order by dept;
 
 /*16. How Will You Change The Datatype Of A Column?*/
 alter table employee
-modify column name varchar(50);
+modify column   
 
 
 ALTER TABLE `emp1` ADD PRIMARY KEY(`id`);
+
+/*full indexing serach */
+
+SELECT *
+FROM articles
+WHERE MATCH(title, content)
+AGAINST('mysql tutorial');
+
+
+/* month wise total salary find Month-wise total salary */
+SELECT
+    YEAR(salary_date) AS salary_year,
+    MONTH(salary_date) AS month_number,
+    MONTHNAME(salary_date) AS salary_month,
+    SUM(total_salary) AS total_salary
+FROM payroll
+GROUP BY YEAR(salary_date), MONTH(salary_date), MONTHNAME(salary_date)
+ORDER BY salary_year, month_number;
+
+/* Employee-wise, month-wise total salary */
+
+SELECT
+    e.id AS employee_id,
+    e.name AS employee_name,
+    YEAR(p.salary_date) AS salary_year,
+    MONTH(p.salary_date) AS month_number,
+    MONTHNAME(p.salary_date) AS salary_month,
+    SUM(p.basic_salary) AS total_basic_salary,
+    SUM(p.da) AS total_da,
+    SUM(p.total_salary) AS total_salary
+FROM employe AS e
+INNER JOIN payroll AS p
+    ON p.emp_id = e.id
+GROUP BY
+    e.id,
+    e.name,
+    YEAR(p.salary_date),
+    MONTH(p.salary_date),
+    MONTHNAME(p.salary_date)
+ORDER BY salary_year,month_number,e.name;
 
 /*===========================
 SQL Backup database statment

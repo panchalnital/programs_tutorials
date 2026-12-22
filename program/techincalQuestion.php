@@ -95,3 +95,43 @@ do{
     continue;
 }while($a==0);
 echo $a; // 2;
+
+//============================
+/**
+ * Some of the type casting operators in PHP are −
+
+(int) or (integer) casts to an integer
+
+(bool) or (boolean) casts to a boolean
+
+(float) or (double) or (real) casts to a float
+
+(string) casts to a string
+
+(array) casts to an array
+
+(object) casts to an object
+ */
+$a = 10;
+$b = '20';
+$c = $a+$b;
+echo "c = " . $c;//30
+
+//==============================
+$a=10;
+$b='30';
+$c=$a.$b;
+echo $c;//1030
+
+//========================================
+$a=9.99;
+$b=(int)$a;
+var_dump($b);//9
+//=========================
+$a = "10 Rs.";
+$b = (int)$a;
+var_dump($b);//1    
+//=====================
+$a = "$100";
+   $b = (int)$a;
+   var_dump($b); //0

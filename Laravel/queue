@@ -1,0 +1,13 @@
+connection_queue:database
+php artsian queue:table create the table job 
+php artisan migrate   failed_job and jobs table create
+
+php artisan queue:work 
+
+// job creater 
+php artisan make:job SendMailjob
+
+//class extends shouldquerue
+implements shouldquerue
+
+use dispatchable

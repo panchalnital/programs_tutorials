@@ -1,0 +1,58 @@
+A **payment gateway flow** includes order creation, payment processing, backend verification, and updating the order status.
+
+```mermaid
+flowchart TD
+    A["Customer clicks Pay"] --> B["Backend validates cart and calculates amount"]
+    B --> C["Create local order: PENDING"]
+    C --> D["Backend creates gateway order"]
+    D --> E["Frontend opens gateway checkout"]
+    E --> F{"Payment outcome"}
+    F -->|"Submitted"| G["Gateway processes payment"]
+    F -->|"Cancelled or interrupted"| H["Show pending or cancelled checkout"]
+    G --> I["Gateway sends webhook to backend"]
+    I --> J{"Verify signature and payment details"}
+    J -->|"Invalid"| K["Reject and log"]
+    J -->|"Valid"| L{"Already processed?"}
+    L -->|"Yes"| M["Return success acknowledgement"]
+    L -->|"No"| N{"Verified payment status"}
+    N -->|"Captured / paid"| O["Mark payment successful and order PAID"]
+    N -->|"Failed"| P["Mark payment attempt FAILED"]
+    N -->|"Pending / authorized"| Q["Keep order awaiting confirmation"]
+    O --> R["Commit transaction and queue fulfilment"]
+    R --> M
+    P --> M
+    Q --> M
+    H --> S["Frontend checks backend order status"]
+    S --> T["Display confirmed status"]
+```
+
+**Main implementation steps**
+
+| Step | Backend responsibility |
+|---|---|
+| **1. Create order** | Calculate prices, discounts, taxes, and total from trusted database data. |
+| **2. Create payment** | Send amount, currency, and order reference to the gateway using server-side credentials. |
+| **3. Open checkout** | Return the gateway order ID and public checkout configuration to the frontend. |
+| **4. Verify payment** | Verify webhook signatures using the gateway’s prescribed method. Match order ID, amount, currency, and payment status. |
+| **5. Update database** | Use a transaction and row lock to safely update payment and order records. |
+| **6. Handle duplicates** | Process each gateway event/payment only once using unique identifiers and idempotent logic. |
+| **7. Fulfil order** | Send confirmation and start delivery only after verified payment success. |
+| **8. Reconcile** | Check unresolved payments through the gateway API if webhook delivery is delayed or missed. |
+
+**Suggested database tables**
+
+```text
+orders
+  id, user_id, total_amount, currency, status
+
+payments
+  id, order_id, gateway_order_id, gateway_payment_id,
+  amount, currency, status, paid_at
+
+payment_events
+  id, gateway_event_id (UNIQUE), processed_at
+```
+
+One order can have **multiple payment attempts**. A failed attempt should not overwrite an already paid order.
+
+**Important:** Never mark an order paid based only on the browser’s success message. A customer can close the browser after a successful payment, so verified webhooks and reconciliation must still update the order.

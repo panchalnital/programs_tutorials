@@ -1,0 +1,166 @@
+# A **view in MySQL is a virtual table created from a saved `SELECT` query**. You can query it like a table, but a normal view stores the query definition—not a separate copy of the data.
+
+**Interview answer:** “A view is a virtual table based on a stored SELECT query. It simplifies complex queries, supports reuse, and can restrict data access. Some simple views are updatable, while views with aggregation or grouping are not.”
+
+**Not every view supports updates.** Views containing operations such as `GROUP BY`, aggregate functions, `DISTINCT`, or `UNION` are not updatable.
+
+
+### Table vs. view
+
+| Table | View |
+|---|---|
+| Stores actual rows | Stores a query definition |
+| Holds data independently | Depends on underlying tables or views |
+| Can have its own indexes | A normal MySQL view has no indexes of its own |
+| Supports data modifications subject to constraints | Supports modifications only when updatable |
+
+**Benefits:** reusable queries, simpler reports, and controlled access to selected rows or columns when permissions are configured correctly.
+
+**Performance:** a view does not automatically make a query faster; performance still depends on its underlying query and indexes.
+
+
+
+
+### 1. Create a view
+
+Suppose the `employees` table contains:
+
+| id | name | department_id | salary |
+|---|---|---|---|
+| 1 | Nital | 10 | 60000 |
+| 2 | Rahul | 20 | 45000 |
+| 3 | Priya | 10 | 70000 |
+
+Create a view for employees earning more than ₹50,000:
+
+```sql
+CREATE VIEW high_salary_employees AS
+SELECT id, name, salary
+FROM employees
+WHERE salary > 50000;
+```
+
+Query the view:
+
+```sql
+SELECT * FROM high_salary_employees;
+```
+
+**Result:**
+
+| id | name | salary |
+|---|---|---|
+| 1 | Nital | 60000 |
+| 3 | Priya | 70000 |
+
+Changes to the underlying data are reflected when you query the view, subject to transaction visibility.
+
+### 2. View with a JOIN
+
+A view can simplify frequently used joins:
+
+```sql
+CREATE VIEW employee_department AS
+SELECT
+    e.id,
+    e.name,
+    d.department_name,
+    e.salary
+FROM employees AS e
+JOIN departments AS d
+    ON d.id = e.department_id;
+```
+
+Use it without repeating the join:
+
+```sql
+SELECT name, department_name
+FROM employee_department
+WHERE salary > 50000;
+```
+
+### 3. View for reports
+
+```sql
+CREATE VIEW department_salary_summary AS
+SELECT
+    department_id,
+    COUNT(*) AS total_employees,
+    SUM(salary) AS total_salary,
+    AVG(salary) AS average_salary
+FROM employees
+GROUP BY department_id;
+```
+
+```sql
+SELECT * FROM department_salary_summary;
+```
+
+This view is useful for reporting, but it **cannot be updated directly** because it contains aggregation and `GROUP BY`.
+
+### 4. Update data through a view
+
+Some simple views are updatable:
+
+```sql
+UPDATE high_salary_employees
+SET salary = 65000
+WHERE id = 1;
+```
+
+This updates the underlying `employees` table.
+
+**Not every view supports updates.** Views containing operations such as `GROUP BY`, aggregate functions, `DISTINCT`, or `UNION` are not updatable.
+
+### 5. `WITH CHECK OPTION`
+
+Ensures inserts or updates made **through the view** satisfy its filtering condition.
+
+```sql
+CREATE VIEW high_salary_employees AS
+SELECT id, name, salary
+FROM employees
+WHERE salary > 50000
+WITH CHECK OPTION;
+```
+
+If the view already exists, use `CREATE OR REPLACE VIEW` instead.
+
+```sql
+-- Rejected: the new salary does not meet the view condition
+UPDATE high_salary_employees
+SET salary = 40000
+WHERE id = 1;
+```
+
+This restriction does not apply to updates made directly to the base table.
+
+### 6. Modify or delete a view
+
+```sql
+-- Change the view definition
+CREATE OR REPLACE VIEW high_salary_employees AS
+SELECT id, name, salary
+FROM employees
+WHERE salary > 60000;
+```
+
+```sql
+-- Delete only the view, not the employees table or its data
+DROP VIEW high_salary_employees;
+```
+
+### Table vs. view
+
+| Table | View |
+|---|---|
+| Stores actual rows | Stores a query definition |
+| Holds data independently | Depends on underlying tables or views |
+| Can have its own indexes | A normal MySQL view has no indexes of its own |
+| Supports data modifications subject to constraints | Supports modifications only when updatable |
+
+**Benefits:** reusable queries, simpler reports, and controlled access to selected rows or columns when permissions are configured correctly.
+
+**Performance:** a view does not automatically make a query faster; performance still depends on its underlying query and indexes.
+
+**Interview answer:** “A view is a virtual table based on a stored SELECT query. It simplifies complex queries, supports reuse, and can restrict data access. Some simple views are updatable, while views with aggregation or grouping are not.”

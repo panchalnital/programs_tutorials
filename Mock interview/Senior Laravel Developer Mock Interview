@@ -1,0 +1,39 @@
+https://www.itsolutionstuff.com/laravel-tutorial 
+https://www.youtube.com/watch?v=7SU31mkoEhs&list=PLxZ3SvXewFlBDoO3RrqoK8EEdXplo6RBd&index=3
+
+Part 1: Laravel Fundamentals (Questions 1–5)
+1. What is Laravel? Explain its MVC architecture and request lifecycle.
+2. What is the difference between Laravel Service Container and Service Provider?
+3. What are Middleware in Laravel? How do you create custom middleware?
+4. What is Routing in Laravel? Explain route groups, named routes, and route model binding.
+5. What is the difference between get(), first(), find(), all(), and paginate() in Laravel?
+
+*Part 2: Advanced Laravel and OOP (Questions 6–10)
+6. What is Dependency Injection in Laravel? Explain constructor and method injection.
+7. What are Laravel Facades? How are they different from dependency injection?
+8. What are Laravel Events, Listeners, and Observers? Explain with examples.
+9. What are Laravel Jobs and Queues? How do you process background tasks?
+10. What are Laravel Service Classes and Repository Patterns? When should you use them?
+
+Part 3: Database and Eloquent ORM (Questions 11–15)
+11. What is Eloquent ORM? Explain relationships: One-to-One, One-to-Many, Many-to-Many, and Polymorphic.
+12. What is the difference between Eager Loading and Lazy Loading? How do you solve the N+1 query problem?
+13. How do you use database transactions in Laravel? Explain DB::transaction().
+14. What are migrations, seeders, factories, and model scopes?
+15. How do you optimize slow SQL queries and improve Laravel application performance?
+
+Part 4: API Development and Security (Questions 16–20)
+16. How do you create REST APIs in Laravel? Explain API Resources and Resource Collections.
+17. What is the difference between Laravel Sanctum and Passport?
+18. How do you implement API authentication and authorization using middleware, Gates, and Policies?
+19. How do you handle API validation, exceptions, HTTP status codes, and consistent error responses?
+20. How do you secure Laravel applications against SQL injection, XSS, CSRF, mass assignment, and unauthorized access?
+
+Part 5: Senior-Level Real-World Scenarios (Questions 21–25)
+21. How would you design a scalable payment gateway integration supporting Razorpay, PayU, and ICICI?
+22. An API takes 8–10 seconds to respond. How would you investigate and optimize it?
+23. How would you design a queue-based email notification system that sends 10,000 emails daily?
+24. How do you manage Laravel production deployments, database migrations, Git workflows, logs, and rollback strategies?
+25. How would you design a complete banking transaction module with wallet balance deduction, ledger entries, payment gateway integration, database transactions, and duplicate-request prevention?
+
+26 difference between mysql and postgresql  https://www.youtube.com/watch?v=4okIHVnhpOc

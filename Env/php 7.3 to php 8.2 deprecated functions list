@@ -1,0 +1,53 @@
+
+PHP 7.4 Deprecations (Removed in PHP 8.0)
+
+• money_format(). Replace with the intl extension's NumberFormatter::formatCurrency().
+• get_magic_quotes_gpc() & get_magic_quotes_runtime(). Removed completely; remove any conditional checks for magic quotes.
+• is_real(). Alias for is_float(); use is_float() instead.
+• hebrevc(). Replace with nl2br(hebrev($str)).
+• convert_cyr_string(). Replace with mb_convert_encoding() or iconv().
+• ezmlm_hash(). Removed with no direct core replacement.
+• restore_include_path(). Replace with ini_restore('include_path').
+• Signature & Behavior Deprecations:
+	• implode($parts, $glue) (reverse parameter order) — always pass $glue first: implode($glue, $parts).
+	• array_key_exists($key, $object) — use property_exists() or isset() for objects.
+	• mb_strrpos() with encoding as the 3rd argument — pass offset as 3rd and encoding as 4th.
+	• Reflection*::export() methods — instantiate the Reflection object and cast to string instead.
+
+PHP 8.0 Deprecations & Key Removals
+
+• Functions Removed in 8.0 (Deprecated in 7.2/7.3):
+	• create_function() — replace with anonymous functions (function() {}) or arrow functions (fn() => ...).
+	• each() — replace with foreach loops.
+	• fgetss() & gzgetss() — strip tags manually with strip_tags() after reading.
+• Deprecated in PHP 8.0:
+	• ReflectionFunction::isDisabled() & ReflectionParameter::isArray() / isCallable() — use ReflectionParameter::getType() instead.
+	• enchant_broker_free(), enchant_broker_free_dict(), enchant_dict_add_to_personal(), enchant_dict_is_in_session() — unset the object or use enchant_dict_add() / enchant_dict_is_added().
+	• PostgreSQL (pg_*) aliases — legacy aliases like pg_errormessage(), pg_numrows(), pg_cmdtuples(), and pg_exec() are deprecated in favor of pg_last_error(), pg_num_rows(), pg_affected_rows(), and pg_query().
+	• Required parameters after optional parameters — e.g., function foo($a = 1, $b) is deprecated.
+
+PHP 8.1 Deprecations
+
+• strftime() & gmstrftime(). Replace with IntlDateFormatter::format() or DateTimeImmutable::format().
+• strptime(). Replace with date_parse_from_format() or IntlDateFormatter::parse().
+• date_sunrise() & date_sunset(). Replace with date_sun_info().
+• mhash*() function family (mhash(), mhash_count(), mhash_keygen_s2k(), etc.). Replace with hash(), hash_algos(), and hash_pbkdf2().
+• Signature & Behavior Deprecations:
+	• mb_check_encoding() without arguments — pass the string explicitly.
+	• get_class(), get_parent_class(), and get_called_class() without arguments — pass $this or use static::class.
+	• key(), current(), next(), prev(), and reset() on objects — cast to array first or use get_mangled_object_vars().
+	• FILTER_SANITIZE_STRING and FILTER_SANITIZE_STRIPPED flags in filter_var() / filter_input() — use htmlspecialchars() instead.
+	• Passing null to non-nullable internal function parameters (e.g., strlen(null), trim(null)) emits a deprecation notice.
+
+PHP 8.2 Deprecations
+
+• utf8_encode() & utf8_decode(). Replace with mb_convert_encoding($str, 'UTF-8', 'ISO-8859-1') or iconv().
+• Dynamic class properties. Creating undeclared properties on objects ($obj->newProp = 1) is deprecated unless the class has the #[\AllowDynamicProperties] attribute or extends stdClass.
+• Relative callables in call_user_func(). String callables like "self::method", "parent::method", and "static::method" are deprecated; use [self::class, 'method'].
+• ${var} string interpolation. Replace "${var}" with "{$var}".
+• MBString legacy encodings. Passing 'Base64', 'Uuencode', 'QPrint', or 'HTML-ENTITIES' to mb_convert_encoding() is deprecated.
+For full details, check the official PHP migration appendices for PHP 7.4, PHP 8.0, PHP 8.1, and PHP 8.2.
+If you're upgrading an existing codebase, let me know:
+• Whether you're using a framework (like Laravel, Symfony, or WordPress)
+• If you'd like static analysis tool recommendations (like Rector or PHPStan)
+I can give you automated upgrade steps to detect and fix these automatically.

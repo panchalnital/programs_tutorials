@@ -1,5 +1,12 @@
 --------------------------------------------------------------------------
+xampp mysql error log : "d:\xampp\mysql\data\my_error.log"
+xampp php error log : "d:\xampp\php\logs\php_error.log"
+      apache error log : "d:\xampp\apache\logs\access.log"
+                        : "d:\xampp\apache\logs\error.log"
 
+ubuntu apache error /var/log/apache2/error.log
+php error /var/log/php_errors.log
+-----------------------
 apache setting {
 virtualhost setting in
 ---------------------------------

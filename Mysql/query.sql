@@ -166,3 +166,4 @@ where phone<>'';
 select name 
 from employee
 where phone=''; 
+

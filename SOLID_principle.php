@@ -1,5 +1,8 @@
 
 https://www.youtube.com/watch?v=-T0H--a8WnY&list=PLTCrU9sGybuq3Jz51xfT3mA2BIVNDHwIV&index=1
+
+https://www.youtube.com/watch?v=xIXt9yC4JN0
+
 S=> Single Responsibility Principle
 O=> Open-Closed Principle
 L=> Liskov Substitution Principle
@@ -73,7 +76,8 @@ is a subtype of T.
     [
      => if a functin takes an instance of a class.
      => That same function should also be able to take the instance of derived class from that class
-    
+     => the child class should be able to implements all the method of the parent class semlessly and smoothly
+
     ]
 e.g :
     class C{

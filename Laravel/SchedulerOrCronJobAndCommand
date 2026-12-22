@@ -2,11 +2,11 @@
     https://www.youtube.com/watch?v=fUqrE9ZBH_Q
 ]
 what id scheduler:
-    Database cleanup
+    Database cleanup logs
     Sending notifications
     Running commands
     Performing other predefined operation
-    -> if want to every week data cleaning
+    -> if want to every week data cleaning logs
     -> if suppoed want to mail send every moning
     -> Laravel's command scheduler allows users to schedule commands and tasks to run on specific days and times
     -> Users can schedule tasks to run every minute, every hour, every day, or every week. They can also schedule tasks to run at specific times or on a recurring schedule based on the day of the week
@@ -55,3 +55,13 @@ crontab -e
  5) crontab set the command
 
     /usr/local/bin/php/home1/hospital/public_html/artisan schedule:run >> /dev/null 2>&1
+
+    php artisan schedule:run :Executes only the tasks due at that minute ✅ You need only ONE cron entry on the server.
+
+    php artisan schedule:list: Shows all scheduled tasks Displays: Command Next due time Schedule frequency
+    +-------------------+------------+------------------+
+| Command           | Interval   | Next Due         |
++-------------------+------------+------------------+
+| emails:send       | Daily      | 2025-01-01 00:00 |
+
+    php artisan schedule:work  Runs scheduler every minute automatically
