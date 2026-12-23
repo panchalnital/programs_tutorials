@@ -131,7 +131,7 @@ function ascdesc($arr){
 
 //find largest and second largest element in array
 $arr=[1,10,9,5,15,13];
-$max=$smax=0;
+$max=$smax=PHP_INT_MIN;
 for($i=0;$i<count($arr);$i++){
     if($arr[$i]>$max){
         $smax=$max;
@@ -144,7 +144,7 @@ for($i=0;$i<count($arr);$i++){
 //Smallest sum of two elements Time complexity O(n)
 
 $array3=[5,9,8,6,14,12,11,19];
-$max=$smax=2147483647;
+$max=$smax=PHP_INT_MAX;
 for($i=0;$i<count($array3);$i++){
   if($array3[$i]<$max){
     $smax=$max;

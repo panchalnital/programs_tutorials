@@ -10,6 +10,11 @@ while($num>1){
 
 echo "sum =".$sum;//output :15
 
+function sum(...$num){
+	return array_sum($num);
+}
+echo $num=sum(1,2,3,4,5);
+
 /*
 Palindrome Number and reverse are same
 A palindrome number is a number which remains same when its digits are reversed.
@@ -34,7 +39,7 @@ echo "reverst number".$revnum;
 /*
 An Armstrong number is the one whose value is equal to the sum of the cubes of its digits.
 
-0, 1, 153, 371, 407, 471, etc are Armstrong numbers.
+0, 1, 153,370, 371, 407, etc are Armstrong numbers.
 
 For example,
 
@@ -45,7 +50,7 @@ For example,
 
 $num=abs(153);
 $arm=0;
-while($num>1){
+while($num>0){
     $rem=$num%10;
     $arm=$arm+$rem*$rem*$rem;
     $num=$num/10;

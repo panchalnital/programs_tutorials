@@ -1,2 +1,5 @@
 git add.
 git add .
+git commit -m "program"
+git push oringin main
+git push origin main
