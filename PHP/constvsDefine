@@ -43,3 +43,40 @@ echo ANOTHER_CONSTANT; // Outputs: Another constant value
 ```
 
 In summary, `const` is preferred for class constants because it's more concise and has better performance, while `define()` is more flexible and can be used globally or within functions.
+
+------------------------------------------------------------------------------
+Feature	      const	               define()
+Type	         Language construct	Function
+Defined at	   Compile time	         Run time
+Inside if, loops, functions	No	      Yes
+Inside a class	Yes	                  No
+Dynamic name (e.g. 'KEY_' . $i)	No	   Yes
+Value from a function call or variable	No	Yes
+Namespace	Uses the current namespace	Global, unless the namespace is written in the name
+Array values	Yes (PHP 5.6+)	Yes (PHP 7.0+)
+
+<?php
+
+// Both work at the top level
+const SITE_NAME = "MySite";
+define("SITE_URL", "https://example.com");
+
+// define() works inside a condition
+if (!defined("DEBUG")) {
+    define("DEBUG", true);
+}
+
+// define() allows dynamic names and values
+for ($i = 1; $i <= 3; $i++) {
+    define("LEVEL_" . $i, $i * 10);
+}
+
+// const works inside a class
+class User
+{
+    const ROLE = "admin";
+}
+
+echo SITE_NAME;  // MySite
+echo LEVEL_2;    // 20
+echo User::ROLE; // admin

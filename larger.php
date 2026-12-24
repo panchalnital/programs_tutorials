@@ -29,8 +29,8 @@ print_r($final);
 $Array1 = [123,124,125,127,128];
 $Array2 = [126,129,130,131,132];
 $Array3 = [125,128,129,130,140];
-
-$merge=array_merge($Array1,$Array2,$Array3); // merge the array 
+//$Array4 = [array(123,124,125,127,128),array(126,129,130,131,132)];
+$merge=array_merge($Array1,$Array2,$Array3); // merge the array // $merge=array_merge(...$Array4);
 $count=array_count_values($merge);//find the duplicate the values of count
 $duplicate=array_filter($count,function($key){
     return $key>1;
